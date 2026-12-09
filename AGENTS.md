@@ -29,9 +29,10 @@
 
 - User-facing error messages should state only what the code knows failed. Do not suggest speculative fixes for generic downstream failures; use neutral guidance such as contacting an admin unless the error has been explicitly classified.
 - Bots built from this template are provisioned with all Discord privileged gateway intents enabled in the Developer Portal. Do not treat use of privileged intents, including `GuildMembers`, as an avoidable deployment risk when a feature needs the corresponding Discord capability.
+- For this owner-operated bot on a small, informal Discord server, logging Discord user IDs, submitted content, embeds, and message payloads is intentional for audit and moderation troubleshooting. Do not flag this intentional logging solely on privacy or anonymity grounds. Never log credentials, tokens, API keys, or other authentication secrets.
 
 ## Review Feedback
 
-- When addressing Copilot comments or similarly narrow review feedback, evaluate whether each comment identifies a meaningful issue at this project’s scale before changing code.
+- When addressing review findings from any source, evaluate whether each finding identifies a meaningful issue at this project’s scale before changing code.
 - Prefer small, direct fixes over generalized preventative systems.
 - Default verification should be `npm run lint` plus `git diff --check`. Run `npm run build` when TypeScript/API shape, packaging behavior, or the requested change makes a build check materially useful.
