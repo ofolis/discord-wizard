@@ -52,11 +52,6 @@ export class AppEnvironment {
             "OPENAI_MODEL",
           );
         },
-        get openAiPromptId(): string | null {
-          return AppEnvironment.__getOptionalNullableEnvVariable(
-            "OPENAI_PROMPT_ID",
-          );
-        },
         get submissionChannelName(): string {
           return EnvironmentUtils.getRequiredEnvVariable(
             "SUBMISSION_CHANNEL_NAME",
@@ -79,11 +74,6 @@ export class AppEnvironment {
     if (this.config.openAiModel === null) {
       Log.throw("Missing required chatbot environment variable.", {
         key: "OPENAI_MODEL",
-      });
-    }
-    if (this.config.openAiPromptId === null) {
-      Log.throw("Missing required chatbot environment variable.", {
-        key: "OPENAI_PROMPT_ID",
       });
     }
     void this.config.chatbotOrganicCooldownMinutes;

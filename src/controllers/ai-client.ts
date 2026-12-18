@@ -1,3 +1,4 @@
+import { AI_INSTRUCTIONS } from "../ai-prompt";
 import { AppEnvironment } from "../app-environment";
 import { Log } from "../core";
 
@@ -11,7 +12,6 @@ export class AiClient {
   public static async generateResponse(prompt: string): Promise<string> {
     const apiKey: string = this.__getRequiredOpenAiApiKey();
     const model: string = this.__getRequiredOpenAiModel();
-    const promptId: string = this.__getRequiredOpenAiPromptId();
     const url: string = "https://api.openai.com/v1/responses";
     const abortController: AbortController = new AbortController();
     const timeout: NodeJS.Timeout = setTimeout(() => {
@@ -19,12 +19,10 @@ export class AiClient {
     }, this.__requestTimeoutMilliseconds);
     const requestBody: UnknownRecord = {
       input: prompt,
+      instructions: AI_INSTRUCTIONS,
       // eslint-disable-next-line @typescript-eslint/naming-convention -- OpenAI API field name.
       max_output_tokens: this.__maxOutputTokens,
       model,
-      prompt: {
-        id: promptId,
-      },
     };
     Log.info("Requesting OpenAI response.", {
       maxOutputTokens: this.__maxOutputTokens,
@@ -130,16 +128,6 @@ export class AiClient {
       });
     }
     return model;
-  }
-
-  private static __getRequiredOpenAiPromptId(): string {
-    const promptId: string | null = AppEnvironment.config.openAiPromptId;
-    if (promptId === null) {
-      Log.throw("Missing required chatbot environment variable.", {
-        key: "OPENAI_PROMPT_ID",
-      });
-    }
-    return promptId;
   }
 
   private static __getResponseText(response: unknown): string | undefined {
