@@ -81,12 +81,11 @@ Discord server members can submit messages anonymously to a configured channel, 
 - `CALL_IN_HOST_ROLE_NAMES` - comma-separated role names for users who count as call-in hosts in voice channels.
 - `OPENAI_API_KEY` - OpenAI API key for AI chatbot replies. Required when `CHATBOT_ENABLED=true`.
 - `OPENAI_MODEL` - OpenAI model for AI chatbot replies. Required when `CHATBOT_ENABLED=true`.
-- `OPENAI_PROMPT_ID` - OpenAI prompt ID for AI chatbot replies. Required when `CHATBOT_ENABLED=true`.
 - `MANAGER_ROLE_NAMES` - optional comma-separated role names for users who can use restricted commands without Discord Administrator permission.
 
-**AI Prompt Reference**
+**AI Prompt**
 
-The chatbot's runtime prompt is managed in OpenAI Prompt Management and selected with `OPENAI_PROMPT_ID`. The repository also includes [docs/ai-prompt.md](docs/ai-prompt.md) as a reference copy for reviewing and editing the prompt text before updating the hosted OpenAI prompt. The application does not read this Markdown file at runtime.
+[docs/ai-prompt.md](docs/ai-prompt.md) is the chatbot's runtime prompt. Wizard reads it from the repository during development and from the embedded copy in each release executable. Rebuild the executable to deploy prompt changes.
 
 ### 3. Set Up The Server
 
